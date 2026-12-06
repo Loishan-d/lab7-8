@@ -36,9 +36,6 @@ themeBtn.addEventListener("click", () => {
 //   It shows title, category, priceLabel(price) and a Save button with
 //   class "save-btn", a data-id, and aria-pressed="false".
 // - Draw the cards into #tourList with map and join.
-// - Save buttons toggle is-saved, the text Save / Saved and aria-pressed.
-//   #savedCount always shows how many items are saved.
-
 function priceLabel(price) {
     if (price === 0) {
         return "Free";
@@ -63,4 +60,21 @@ function cardHTML(item) {
 
 const tourList = document.querySelector("#tourList");
 tourList.innerHTML = items.map(cardHTML).join("");
+
+// - Save buttons toggle is-saved, the text Save / Saved and aria-pressed.
+//   #savedCount always shows how many items are saved.
+const savedCount = document.querySelector("#savedCount");
+let saved = 0;
+
+tourList.addEventListener("click", event => {
+    const btn = event.target.closest(".save-btn");
+    if (!btn) return;
+
+    const isSaved = btn.classList.toggle("is-saved");
+    btn.textContent = isSaved ? "Saved" : "Save";
+    btn.setAttribute("aria-pressed", isSaved);
+
+    saved = isSaved ? saved + 1 : saved - 1;
+    savedCount.textContent = saved;
+});
 
