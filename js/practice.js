@@ -44,6 +44,26 @@ for (const place of places) {
 }
 
 // Task 4: Array of objects
+const products = [
+    { title: "Latte", category: "Drinks", price: 4 },
+    { title: "Cookie", category: "Snacks", price: 2 },
+    { title: "Sandwich", category: "Meals", price: 8 },
+    { title: "Tea", category: "Drinks", price: 3 }
+];
 
+for (const product of products) {
+    show(`${product.title}: $${product.price}`);
+}
 
 // Task 5: Function with a loop (totalPrice)
+function totalPrice(items) {
+    let total = 0;
+
+    for (const item of items) {
+        total = total + item.price;
+    }
+
+    return total;
+}
+
+show(`Total price: $${totalPrice(products)}`);
