@@ -3,9 +3,19 @@
 
 // PART B: CHANGE THE PAGE
 // - Set the h1 (#pageTitle) text to a title of your choice.
+const pageTitle = document.querySelector("#pageTitle");
+pageTitle.textContent = "Campus Cafe Menu";
 // - Hide note button (#noteBtn): toggle the class d-none on #note,
 //   change the button text between "Hide note" and "Show note",
 //   and update aria-expanded.
+const noteBtn = document.querySelector("#noteBtn");
+const note = document.querySelector("#note");
+
+noteBtn.addEventListener("click", () => {
+    const isHidden = note.classList.toggle("d-none");
+    noteBtn.textContent = isHidden ? "Show note" : "Hide note";
+    noteBtn.setAttribute("aria-expanded", isHidden ? "false" : "true");
+});
 // - Dark mode button (#themeBtn): switch data-bs-theme on <html>
 //   between "light" and "dark", change its text, and update aria-pressed.
 
